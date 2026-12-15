@@ -8,5 +8,5 @@ export const firebaseConfig = {
   storageBucket: "ТАНЫ_STORAGE_BUCKET",
   messagingSenderId: "ТАНЫ_SENDER_ID",
   appId: "ТАНЫ_APP_ID",
-  adminEmail: "ADMIN_EMAIL_HERE"
+  adminEmail: "bathuu635@gmail.com"
 };
