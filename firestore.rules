@@ -1,6 +1,11 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == "ADMIN_EMAIL_HERE";
+    }
+
     function validRegistration() {
       return request.resource.data.keys().hasOnly([
         'eventId', 'name', 'email', 'createdAt', 'status'
@@ -17,14 +22,12 @@ service cloud.firestore {
 
     match /events/{eventId} {
       allow read: if true;
-      // Event creation/editing is disabled until admin authentication is configured.
-      allow write: if false;
+      allow create, update, delete: if isAdmin();
     }
 
     match /registrations/{registrationId} {
       allow create: if validRegistration();
-      // Personal registration data must not be publicly readable.
-      allow read, update, delete: if false;
+      allow read, update, delete: if isAdmin();
     }
 
     match /{document=**} {
