@@ -17,7 +17,7 @@
   <header class="topbar">
     <a class="brand" href="#" aria-label="Student Hub home"><span class="brand-mark">S</span><span>STUDENT<span class="brand-accent">HUB</span></span></a>
     <nav class="nav-links"><a class="active" href="#home">Нүүр</a><a href="#events">Эвентүүд</a><a href="#about">Бидний тухай</a></nav>
-    <a class="nav-cta" href="#events">Эвент хайх <span>↗</span></a>
+    <a class="nav-cta" href="#events">Эвент хайх <span>↗</span></a><button class="admin-open" id="adminOpen" type="button">Админ ↗</button>
     <button class="menu-toggle" aria-label="Цэс нээх">☰</button>
   </header>
 
@@ -50,6 +50,10 @@
   </main>
   <footer><a class="brand" href="#"><span class="brand-mark">S</span><span>STUDENT<span class="brand-accent">HUB</span></span></a><span>© 2026 Student Hub. Бүх эрх хуулиар хамгаалагдсан.</span><span>DISCOVER · CONNECT · EXPERIENCE</span></footer>
 
+  <dialog id="adminDialog" class="event-dialog admin-dialog">
+    <button class="dialog-close" id="adminDialogClose" aria-label="Хаах">×</button>
+    <div id="adminContent"></div>
+  </dialog>
   <dialog id="eventDialog" class="event-dialog"><button class="dialog-close" id="dialogClose" aria-label="Хаах">×</button><div id="dialogContent"></div></dialog>
   <div class="toast" id="toast" role="status"></div>
 </body>
