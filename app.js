@@ -20,7 +20,7 @@ function showToast(message){const toast=document.querySelector("#toast");toast.t
 function coverMarkup(e,large=false){
  const cls=esc(e.cover||"tech"), icon=esc(e.icon||"✦");
  return e.imageUrl
- ? `<div class="event-cover cover-${cls}" style="background-image:linear-gradient(#080b1644,#080b1644),url('${esc(e.imageUrl)}');background-size:cover;background-position:center"><span class="event-category">${esc(e.category)}</span></div>`
+ ? `<div class="${large?"dialog-cover":"event-cover"} cover-${cls}" style="background-image:linear-gradient(#080b1644,#080b1644),url('${esc(e.imageUrl)}');background-size:cover;background-position:center">${large?"":`<span class="event-category">${esc(e.category)}</span>`}</div>`
  : large ? `<div class="dialog-cover cover-${cls}">${icon}</div>` : `<div class="event-cover cover-${cls}"><span class="event-category">${esc(e.category)}</span><span class="cover-symbol">${icon}</span></div>`;
 }
 function renderEvents(){
